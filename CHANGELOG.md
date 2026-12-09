@@ -1,3 +1,10 @@
+## <small>4.1.1-feat-storybook-dev-cluster.0 (2026-12-09)</small>
+
+* fix: keep Chromatic running until the dev-cluster Storybook is proven ([62c8d11](https://github.com/agronod/mui-components/commit/62c8d11))
+* 4.1.0-feat-storybook-dev-cluster.0 ([8b7ff3b](https://github.com/agronod/mui-components/commit/8b7ff3b))
+
+
+
 ## 4.1.0-feat-storybook-dev-cluster.0 (2026-12-09)
 
 * feat: host Storybook in the dev cluster instead of Chromatic ([aa49f92](https://github.com/agronod/mui-components/commit/aa49f92))
