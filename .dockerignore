@@ -1,0 +1,6 @@
+# .npmrc reads GITHUB_TOKEN, which the image build does not have and does not need.
+.npmrc
+.git
+node_modules
+dist
+storybook-static

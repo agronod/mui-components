@@ -34,7 +34,6 @@
     "recharts": "^2.4.1"
   },
   "devDependencies": {
-    "@chromatic-com/storybook": "^5.3.1",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@fontsource/material-icons": "^5.0.18",
@@ -76,8 +75,7 @@
     "storybook": "export SET NODE_OPTIONS=--openssl-legacy-provider && storybook dev -p 6006",
     "sb": "npm run storybook",
     "storybook@legacy": "storybook dev -p 6006",
-    "build-storybook": "export SET NODE_OPTIONS=--openssl-legacy-provider && storybook build",
-    "chromatic": "export SET NODE_OPTIONS=--openssl-legacy-provider && npx chromatic --project-token=chpt_b2099dd426b9331"
+    "build-storybook": "export SET NODE_OPTIONS=--openssl-legacy-provider && storybook build"
   },
   "browserslist": {
     "production": [

@@ -1,9 +1,9 @@
 # Agronod Design System
 
-For the documentation of components we use Storybook together with Chromatic.
+For the documentation of components we use Storybook.
 This is mainly to use battle tested standards that already have extensive support and documentation.
 
-Visit our [Storybook](https://6aabc6467df1efe1225f2eed-dccivzguti.chromatic.com/) library.
+Visit our [Storybook](https://mui-components.apps.dev.agronod.com/) library. It needs an Agronod login. Each release from `main` updates it.
 
 This library is meant to provide two things:
 
