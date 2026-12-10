@@ -58,7 +58,7 @@ Story `title` decides where a component sits in the Storybook sidebar and in `pr
 
 ## Rules
 
-- MUST add a story for every new component; there are no unit tests, so stories plus Chromatic are the regression net.
+- MUST add a story for every new component; there are no unit tests or visual snapshots, so a story is the only place a component is seen before release.
 - MUST route new public exports through the folder `index.ts` and `components/index.ts`.
 - PREFER extending the MUI props type of the wrapped component rather than redefining props, see [[components/patterns]].
 - AVOID default-exporting from `index.ts` files; consumers rely on named imports.

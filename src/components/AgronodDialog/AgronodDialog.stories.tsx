@@ -494,12 +494,9 @@ export const MobileWithDesktopWidth: StoryFn<typeof AgronodDialog> = (
 };
 MobileWithDesktopWidth.args = {};
 // Opens in a phone viewport so the bottom sheet, not the trigger button, is
-// what the story and its Chromatic snapshot show.
+// what the story shows.
 MobileWithDesktopWidth.globals = {
   viewport: { value: "mobile2", isRotated: false },
-};
-MobileWithDesktopWidth.parameters = {
-  chromatic: { modes: { mobile: { viewport: "mobile2" } } },
 };
 
 export const MobileGrowing: StoryFn<typeof AgronodDialog> = (

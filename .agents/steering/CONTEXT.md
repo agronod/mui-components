@@ -12,7 +12,7 @@ Mode: initial
 - library: what the package is, how Vite lib mode builds and externalizes it, dependency section policy and version-range rules, lockstep families, security-update state, release and CI flow
 - components: folder and barrel conventions, naming, story taxonomy, MUI wrapper pattern (`slotProps` + `mergeSlotProps`), styled `variants`, hand-written SVG charts vs recharts, svgr icon registry
 - theme: base + brand theme layering, `deepmerge` before `createTheme`, seven-step palette scale and module augmentation, bundled Inter vs consumer-loaded Roboto
-- storybook: Storybook 10 react-vite config, story conventions, Chromatic as the only regression gate
+- storybook: Storybook 10 react-vite config, story conventions, no automated visual regression check
 
 ## Usage
 Load with context-prime skill for task-specific context.
