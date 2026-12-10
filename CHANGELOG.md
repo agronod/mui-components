@@ -1,3 +1,10 @@
+## <small>4.1.1 (2026-12-10)</small>
+
+* chore: remove Chromatic now the dev-cluster Storybook works (#175) ([59b295c](https://github.com/agronod/mui-components/commit/59b295c)), closes [#175](https://github.com/agronod/mui-components/issues/175)
+* 4.1.0 ([a5261c9](https://github.com/agronod/mui-components/commit/a5261c9))
+
+
+
 ## 4.1.0 (2026-12-10)
 
 * feat: host Storybook in the dev cluster, beside Chromatic (#174) ([7955783](https://github.com/agronod/mui-components/commit/7955783)), closes [#174](https://github.com/agronod/mui-components/issues/174)
