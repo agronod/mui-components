@@ -20,7 +20,6 @@ const config: StorybookConfig = {
     },
     "@storybook/addon-links",
     "@storybook/addon-themes",
-    "@chromatic-com/storybook",
   ],
   logLevel: "debug",
   typescript: {

@@ -68,7 +68,7 @@ export const ErrorPagesContentDefault: StoryFn<typeof ErrorPagesContent> = ({
 
 ErrorPagesContentDefault.args = {
   pageEmail: "support@agronod.com",
-  pageLink: "https://main--626a5b4b1abebb004a4657a8.chromatic.com/",
+  pageLink: "https://mui-components.apps.dev.agronod.com/",
   calculatedHeight: "calc(100dvh - 45px)",
   pageType: 404,
 };
@@ -87,7 +87,7 @@ export const ErrorPagesContentWithMaxWidth: StoryFn<
 ErrorPagesContentWithMaxWidth.args = {
   maxWidth: "990px",
   pageEmail: "support@agronod.com",
-  pageLink: "https://main--626a5b4b1abebb004a4657a8.chromatic.com/",
+  pageLink: "https://mui-components.apps.dev.agronod.com/",
   pageType: 404,
 };
 
@@ -104,6 +104,6 @@ export const ErrorPagesContentServerError: StoryFn<
 };
 ErrorPagesContentServerError.args = {
   pageEmail: "support@agronod.com",
-  pageLink: "https://main--626a5b4b1abebb004a4657a8.chromatic.com/",
+  pageLink: "https://mui-components.apps.dev.agronod.com/",
   pageType: 500,
 };

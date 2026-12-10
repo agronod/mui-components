@@ -23,7 +23,7 @@ Decided 2026-09-17 after finding release tooling (`conventional-changelog-cli`) 
 
 Move these together in one change; mixing majors breaks at runtime:
 
-- **Storybook**: `storybook`, `@storybook/react-vite`, `@storybook/addon-docs`, `@storybook/addon-links`, `@storybook/addon-themes`, `eslint-plugin-storybook`. `@chromatic-com/storybook` tracks Storybook's major separately (5.x for Storybook 10). Use `npx storybook@latest upgrade` for majors; it runs automigrations, but review what it adds. In 2026-09 it injected `@storybook/addon-mcp` unasked and reformatted unrelated story files; both were reverted.
+- **Storybook**: `storybook`, `@storybook/react-vite`, `@storybook/addon-docs`, `@storybook/addon-links`, `@storybook/addon-themes`, `eslint-plugin-storybook`. Use `npx storybook@latest upgrade` for majors; it runs automigrations, but review what it adds. In 2026-09 it injected `@storybook/addon-mcp` unasked and reformatted unrelated story files; both were reverted.
 - **MUI**: `@mui/material`, `@mui/icons-material`, `@mui/utils` share a major (9 since 2026-09-17; there is no MUI 8). Peer floors move together. Upgrade recipe: bump all three, run `npx @mui/codemod@latest deprecations/all src` and `v9.0.0/system-props src`, then run system-props again with `-- --jsx=AgronodTypography,AgronodLink` because the default only rewrites MUI's own component names. Theme `styleOverrides` keyed on combined classes (`standardSuccess`, `containedPrimary`) must become `variants`. `MIGRATION.md` at the repo root is the consumer-facing procedure and ships in the npm tarball via `files`.
 - **React**: `react`, `react-dom`, `@types/react`, `@types/react-dom`. Still on 18 and MUI 9 does not require 19; React 19 is a consumer-wide decision.
 
@@ -39,7 +39,7 @@ Run the `dev:dependency-security-update` skill. Classify by what the bump does t
 ```bash
 npm ci && npm run build && npm run lint && npm run build-storybook && npm audit
 ```
-There are no unit tests. Chromatic on the PR is the visual regression gate.
+There are no unit tests and no visual snapshots. Check a dependency bump by building the Storybook and looking at the affected stories.
 
 ## References
 - Key files: `package.json`, `package-lock.json`, `vite.config.ts`, `.github/workflows/release.yml`
