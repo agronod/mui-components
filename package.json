@@ -1,6 +1,6 @@
 {
   "name": "@agronod/mui-components",
-  "version": "4.0.0",
+  "version": "4.1.1-feat-storybook-dev-cluster.0",
   "type": "module",
   "main": "./dist/index.umd.js",
   "module": "./dist/index.es.js",
@@ -76,8 +76,7 @@
     "storybook": "export SET NODE_OPTIONS=--openssl-legacy-provider && storybook dev -p 6006",
     "sb": "npm run storybook",
     "storybook@legacy": "storybook dev -p 6006",
-    "build-storybook": "export SET NODE_OPTIONS=--openssl-legacy-provider && storybook build",
-    "chromatic": "export SET NODE_OPTIONS=--openssl-legacy-provider && npx chromatic --project-token=chpt_b2099dd426b9331"
+    "build-storybook": "export SET NODE_OPTIONS=--openssl-legacy-provider && storybook build"
   },
   "browserslist": {
     "production": [

@@ -1,0 +1,14 @@
+# Storybook for the dev cluster, served behind Agronod login.
+# Deployed by release.yml on main; see application-gitops
+# dev-elastisys/dev/services/mui-components-storybook.yaml.
+FROM node:24 AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --legacy-peer-deps
+COPY . .
+RUN npm run build-storybook
+
+# The Helm chart (isFrontend) mounts its own nginx.conf: port 8080, root /usr/share/nginx/html.
+FROM nginxinc/nginx-unprivileged:1.27-alpine
+COPY --from=build /app/storybook-static /usr/share/nginx/html
+EXPOSE 8080
