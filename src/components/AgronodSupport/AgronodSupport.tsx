@@ -1,4 +1,4 @@
-import { Box, Fab, Menu, MenuItem } from "@mui/material";
+import { Box, Fab, Menu, MenuItem, MenuProps } from "@mui/material";
 import { useState } from "react";
 import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 import HelpOutlineIcon from "@mui/icons-material/HelpOutlined";
@@ -6,9 +6,15 @@ import AgronodSupportDialog from "./components/AgronodSupportDialog";
 import { AgronodTypography } from "../AgronodTypography";
 import { AgronodButton } from "../AgronodButton";
 
+// Distance in px between the button and the menu.
+const MENU_GAP_ABOVE = 8;
+const MENU_GAP_BELOW = 5;
+
 export interface AgronodSupportProps {
   buttonSize: "small" | "large";
   menuPosition: "top" | "bottom";
+  /** Which edge of the button the menu lines up with. Use "right" when the button sits at the right side of the page. */
+  menuAlign?: "left" | "right";
   QALink: string;
   supportEmail?: string;
   supportTelephone?: string;
@@ -20,6 +26,19 @@ export default function AgronodSupport(props: AgronodSupportProps) {
   const [supportModalOpen, setSupportModalOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const menuAlign = props.menuAlign ?? "left";
+  // The gap is part of the origin, not a margin on the paper, so Popover
+  // includes it when it keeps the menu inside the viewport.
+  const menuOrigins: Pick<MenuProps, "anchorOrigin" | "transformOrigin"> =
+    props.menuPosition === "top"
+      ? {
+          anchorOrigin: { vertical: -MENU_GAP_ABOVE, horizontal: menuAlign },
+          transformOrigin: { vertical: "bottom", horizontal: menuAlign },
+        }
+      : {
+          anchorOrigin: { vertical: "bottom", horizontal: menuAlign },
+          transformOrigin: { vertical: -MENU_GAP_BELOW, horizontal: menuAlign },
+        };
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
   };
@@ -139,19 +158,10 @@ export default function AgronodSupport(props: AgronodSupportProps) {
           anchorEl={anchorEl}
           open={open}
           onClose={handleClose}
+          {...menuOrigins}
           slotProps={{
             list: {
               "aria-labelledby": "supportButton",
-            },
-            paper: {
-              style: {
-                marginTop:
-                  props.menuPosition === "bottom"
-                    ? 5
-                    : props.buttonSize === "large"
-                      ? "-65px"
-                      : "-20px",
-              },
             },
           }}
         >

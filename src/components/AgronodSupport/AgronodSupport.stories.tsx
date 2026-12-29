@@ -28,6 +28,14 @@ export default {
       },
       options: ["top", "bottom"],
     },
+    menuAlign: {
+      description:
+        "Which edge of the button the menu lines up with. Use <code>right</code> when the button sits at the right side of the page.",
+      control: {
+        type: "radio",
+      },
+      options: ["left", "right"],
+    },
     supportEmail: {
       description: "When this is <code>undefined</code> email will be hidden",
       control: {
@@ -75,6 +83,34 @@ SupportBottomPositioned.args = {
   QALink: "https://www.agronod.com/fragor",
   supportEmail: "support@agronod.com",
   supportTelephone: "070 955 3720",
+};
+
+export const SupportFloatingAboveBottom: StoryFn<typeof AgronodSupport> = (
+  props
+) => (
+  // "mui-fixed" lets MUI keep a fixed element in place while an open menu
+  // locks page scroll and the scrollbar disappears.
+  <Box className="mui-fixed" sx={{ position: "fixed", bottom: 120, right: 24 }}>
+    <AgronodSupport {...props} />
+  </Box>
+);
+SupportFloatingAboveBottom.args = {
+  buttonSize: "large",
+  menuPosition: "top",
+  menuAlign: "right",
+  QALink: "https://www.agronod.com/fragor",
+  supportEmail: "support@agronod.com",
+  supportTelephone: "070 955 3720",
+};
+SupportFloatingAboveBottom.parameters = {
+  docs: {
+    description: {
+      story:
+        "The button floats above other fixed content, away from the viewport edge. The menu opens above the button, lined up with its right edge. Give the fixed wrapper the class <code>mui-fixed</code> so it stays in place while the menu is open.",
+    },
+    // A fixed element would escape the docs page; render it in its own frame.
+    story: { inline: false, height: 320 },
+  },
 };
 
 export const SupportWithoutPhoneNumber: StoryFn<typeof AgronodSupport> = (
