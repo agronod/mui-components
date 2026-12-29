@@ -1,3 +1,10 @@
+## 4.2.0-fix-support-menu-position.0 (2026-12-29)
+
+* feat: place the AgronodSupport menu relative to the button, with menuAlign ([44da6bf](https://github.com/agronod/mui-components/commit/44da6bf))
+* 4.1.1 ([1040c75](https://github.com/agronod/mui-components/commit/1040c75))
+
+
+
 ## <small>4.1.1 (2026-12-10)</small>
 
 * chore: remove Chromatic now the dev-cluster Storybook works (#175) ([59b295c](https://github.com/agronod/mui-components/commit/59b295c)), closes [#175](https://github.com/agronod/mui-components/issues/175)

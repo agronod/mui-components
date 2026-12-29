@@ -1,6 +1,6 @@
 {
   "name": "@agronod/mui-components",
-  "version": "4.1.1",
+  "version": "4.2.0-fix-support-menu-position.0",
   "type": "module",
   "main": "./dist/index.umd.js",
   "module": "./dist/index.es.js",
