@@ -42,7 +42,7 @@ const SupportDialog = (props: SupportDialogProps) => {
                 }}>
                 <AgronodTypography variant="body1">E-post: </AgronodTypography>
                 <AgronodLink
-                  href="mailto:support@agronod.com"
+                  href={`mailto:${props.supportEmail}`}
                   target="_top"
                   type="inverted"
                 >
@@ -59,7 +59,7 @@ const SupportDialog = (props: SupportDialogProps) => {
                 }}>
                 <AgronodTypography variant="body1">Telefon: </AgronodTypography>
                 <AgronodLink
-                  href={`tel:${props.supportTelephone}`}
+                  href={`tel:${props.supportTelephone.replace(/[^\d+]/g, "")}`}
                   target="_top"
                   type="inverted"
                 >
